@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Timetable 2024/2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1300px;
+            width: 100%;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            margin-top: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        
+        .academic-year {
+            color: #7f8c8d;
+            font-size: 18px;
+            font-weight: 500;
+        }
+        
+        .timetable {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            margin-bottom: 30px;
+        }
+        
+        .timetable th, .timetable td {
+            border: 1px solid #bdc3c7;
+            padding: 10px;
+            text-align: center;
+            vertical-align: middle;
+            height: 55px;
+        }
+        
+        .timetable th {
+            background-color: #34495e;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .time-header {
+            background-color: #2c3e50;
+            width: 90px;
+        }
+        
+        .day-header {
+            background-color: #34495e;
+            writing-mode: vertical-lr;
+            transform: rotate(180deg);
+            width: 30px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        
+        .form-tutors {
+            background-color: #ecf0f1;
+            border: black;
+            color: #2c3e50;
+            font-weight: bold;
+            writing-mode: vertical-lr;
+            transform: rotate(180deg);
+            width: 30px;
+        }
+        
+        .break {
+            background-color: #ecf0f1;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .lunch {
+            background-color: #ecf0f1;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+        
+        .activity {
+            background-color: #ecf0f1;
+            border: black;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+        
+        .year-group {
+            font-weight: bold;
+            background-color: #f8f9fa;
+            color: #2c3e50;
+            width: 60px;
+        }
+        
+        .subject {
+            background-color: #e8f5e9;
+            color: #2c3e50;
+            font-size: 14px;
+        }
+        
+        .devotion {
+            background-color: #fff3e0;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .teacher-key {
+            margin-top: 40px;
+            width: 100%;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .teacher-key h2 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #bdc3c7;
+        }
+        
+        .teacher-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+        }
+        
+        .teacher-item {
+            padding: 10px 12px;
+            background-color: white;
+            border-radius: 6px;
+            border-left: 4px solid #3498db;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            font-size: 14px;
+        }
+        
+        .instructions {
+            margin-top: 30px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .instructions h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .instructions p {
+            color: #7f8c8d;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+        
+        @media (max-width: 1100px) {
+            .container {
+                overflow-x: auto;
+                padding: 15px;
+            }
+            
+            .timetable {
+                min-width: 1050px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>MASTER TIMETABLE FOR 2024/2025 ACADEMIC YEAR</h1>
+            <div class="academic-year">Secondary School Schedule</div>
+        </header>
+        
+        <table class="timetable">
+            <thead>
+                <tr>
+                    <th class="time-header">Day/Time</th>
+                    <th class="form-tutors">8.00-8.10</th>
+                    <th> </th>
+                    <th>8.10-8.55</th>
+                    <th>9.00-9.45</th>
+                    <th>9.45-10.15</th>
+                    <th>10.15-11.00</th>
+                    <th>11.05-11.50</th>
+                    <th>11.55-12.40</th>
+                    <th>12.40-13.30</th>
+                    <th>1.30-2.15</th>
+                    <th>2.20-3.05</th>
+                    <th>3.10-3.55</th>
+                    <th class="form-tutors">3.55-4.00</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Monday -->
+                <tr>
+                    <td class="day-header" rowspan="5">MON</td>
+                    <td class="form-tutors" rowspan="5">Form Tutor's Time</td>
+                    <td class="year-group">Yr.7</td>
+                    <td class="devotion" rowspan="5">Devotion</td>
+                    <td class="subject">ICT 2</td>
+                    <td class="break" rowspan="5">BREAK</td>
+                    <td class="subject">MATH 11</td>
+                    <td class="subject">ENG 17</td>
+                    <td class="subject">P.E 13</td>
+                    <td class="lunch" rowspan="5">LUNCH</td>
+                    <td class="subject">GEO 15</td>
+                    <td class="subject">SCIENCE 9</td>
+                    <td class="subject">MUSIC 8</td>
+                    <td class="form-tutors" rowspan="5">Form Tutor's Time</td>
+                </tr>
+                <tr>
+                    <td class="year-group">Yr.8</td>
+                    <td class="subject">MATH 11</td>
+                    <td class="subject">SCIENCE 9</td>
+                    <td class="subject">ART 18</td>
+                    <td class="subject">P.E 13</td>
+                    <td class="subject">ENG 17</td>
+                    <td class="subject">LS 14</td>
+                    <td class="subject">LS 14</td>
+                </tr>
+                <tr>
+                    <td class="year-group">Yr.9</td>
+                    <td class="subject">ENG 17</td>
+                    <td class="subject">HIST 10</td>
+                    <td class="subject">SCIENCE 9</td>
+                    <td class="subject">SWA13/FRE 5/CH6</td>
+                    <td class="subject">BUS 11</td>
+                    <td class="subject">MATH 4</td>
+                    <td class="subject">P.E 13</td>
+                </tr>
+                <tr>
+                    <td class="year-group">Yr.10</td>
+                    <td class="subject">ENG 7</td>
+                    <td class="subject">LS 14</td>
+                    <td class="subject">LS 14</td>
+                    <td class="subject">MATH 4</td>
+                    <td class="subject">BIO 19</td>
+                    <td class="subject">GEO 15</td>
+                    <td class="subject">HIST 10</td>
+                </tr>
+                <tr>
+                    <td class="year-group">Yr.11</td>
+                    <td class="subject">GEO 15 / FRE 5</td>
+                    <td class="subject">BIO 3</td>
+                    <td class="subject">FRE/ICT 12</td>
+                    <td class="subject">ENG 7</td>
+                    <td class="subject">PHY 16</td>
+                    <td class="subject">SWA 13</td>
+                    <td class="subject">MATH 4</td>
+                </tr>
+                
+                <!-- Tuesday -->
+                <tr>
+                    <td class="day-header" rowspan="5">TUE</td>
+                    <td class="form-tutors" rowspan="5">Form Tutor's Time</td>
+                    <td class="year-group">Yr.7</td>
+                    <td class="subject">SCIENCE 9</td>
+                    <td class="subject">LIB</td>
+                    <td class="break" rowspan="5">BREAK</td>
+                    <td class="subject">MATH 11</td>
+                    <td class="subject">ART 18</td>
+                    <td class="subject">P.E 13</td>
+                    <td class="lunch" rowspan="5">LUNCH</td>
+                    <td class="subject">ENG 17</td>
+                    <td class="subject">HIST 1</td>
+                    <td class="activity" rowspan="5">GENDER MEETING / DEBATE</td>
+                    <td class="form-tutors" rowspan="5">Form Tutor's Time</td>
+                </tr>
+                <tr>
+                    <td class="year-group">Yr.8</td>
+                    <td class="subject">MATH 11</td>
+                    <td class="subject">SCIENCE 9</td>
+                    <td class="subject">ENG 17</td>
+                    <td class="subject">GEO 15</td>
+                    <td class="subject">P.E 13</td>
+                    <td class="subject">HIST 1</td>
+                    <td class="subject">ICT 2</td>
+                </tr>
+                <tr>
+                    <td class="year-group">Yr.9</td>
+                    <td class="subject">ENG 17</td>
+                    <td class="subject">SWA13/FRE 5/CH6</td>
+                    <td class="subject">LS 14</td>
+                    <td class="subject">LS 14</td>
+                    <td class="subject">MATH 4</td>
+                    <td class="subject">P.E 13</td>
+                    <td class="subject">SCIENCE 9</td>
+                </tr>
+                <tr>
+                    <td class="year-group">Yr.10</td>
+                    <td class="subject">MATH 4</td>
+                    <td class="subject">ENG 7</td>
+                    <td class="subject">HIST 10</td>
+                    <td class="subject">CHEM 19</td>
+                    <td class="subject">PHY 9</td>
+                    <td class="subject">BUS15/CHI 6/FRE 5</td>
+                    <td class="subject">BUS15/CHI 6/FRE 5</td>
+                </tr>
+                <tr>
+                    <td class="year-group">Yr.11</td>
+                    <td class="subject">ENG 7</td>
+                    <td class="subject">MATH 4</td>
+                    <td class="subject">PHY 16</td>
+                    <td class="subject">GEO 15 / FRE 5</td>
+                    <td class="subject">HIST 10</td>
+                    <td class="subject">BUS 4</td>
+                    <td class="subject">BUS 4</td>
+                </tr>
+                
+                <!-- Wednesday -->
+                <tr>
+                    <td class="day-header" rowspan="5">WED</td>
+                    <td class="form-tutors" rowspan="5">Form Tutor's Time</td>
+                    <td class="year-group">Yr.7</td>
+                    <td class="subject">SCIENCE 9</td>
+                    <td class="subject">MATH 11</td>
+                    <td class="break" rowspan="5">BREAK</td>
+                    <td class="subject">GEO 15</td>
+                    <td class="subject">ENG 17</td>
+                    <td class="subject">P.E 13</td>
+                    <td class="lunch" rowspan="5">LUNCH</td>
+                    <td class="subject">HIST 1</td>
+                    <td class="subject">ART 18</td>
+                    <td class="activity" rowspan="5">CLUBS</td>
+                    <td class="form-tutors" rowspan="5">Form Tutor's Time</td>
+                </tr>
+                <tr>
+                    <td class="year-group">Yr.8</td>
+                    <td class="subject">MATH 11</td>
+                    <td class="subject">ENG 17</td>
+                    <td class="subject">HIST 1</td>
+                    <td class="subject">ART 18</td>
+                    <td class="subject">P.E 13</td>
+                    <td class="subject">SCIENCE 9</td>
+                    <td class="subject">MUSIC 8</td>
+                </tr>
+                <tr>
+                    <td class="year-group">Yr.9</td>
+                    <td class="subject">ENG 17</td>
+                    <td class="subject">SCIENCE 9</td>
+                    <td class="subject">ICT 2</td>
+                    <td class="subject">ICT 2</td>
+                    <td class="subject">GEO 15</td>
+                    <td class="subject">MATH 4</td>
+                    <td class="subject">HIST 10</td>
+                </tr>
+                <tr>
+                    <td class="year-group">Yr.10</td>
+                    <td class="subject">ICT 2/SWA 13</td>
+                    <td class="subject">ICT 2/SWA 13</td>
+                    <td class="subject">MATH 4</td>
+                    <td class="subject">PHY 9</td>
+                    <td class="subject">ENG 7</td>
+                    <td class="subject">BIO 19</td>
+                    <td class="subject">GEO 15</td>
+                </tr>
+                <tr>
+                    <td class="year-group">Yr.11</td>
+                    <td class="subject">BUS 4</td>
+                    <td class="subject">ENG 7</td>
+                    <td class="subject">CHEM 3</td>
+                    <td class="subject">GEO 15</td>
+                    <td class="subject">MATH 4</td>
+                    <td class="subject">ICT 12</td>
+                    <td class="subject">ICT 12</td>
+                </tr>
+                
+                <!-- Thursday -->
+                <tr>
+                    <td class="day-header" rowspan="5">THU</td>
+                    <td class="form-tutors" rowspan="5">Form Tutor's Time</td>
+                    <td class="year-group">Yr.7</td>
+                    <td class="subject">MATH 11</td>
+                    <td class="subject">SCIENCE 9</td>
+                    <td class="break" rowspan="5">BREAK</td>
+                    <td class="subject">HIST 1</td>
+                    <td class="subject">ENG 17</td>
+                    <td class="subject">ICT 2</td>
+                    <td class="lunch" rowspan="5">LUNCH</td>
+                    <td class="subject">LS 14</td>
+                    <td class="subject">LS 14</td>
+                    <td class="activity" rowspan="5">MIND LECTURE</td>
+                    <td class="form-tutors" rowspan="5">Form Tutor's Time</td>
+                </tr>
+                <tr>
+                    <td class="year-group">Yr.8</td>
+                    <td class="subject">ENG 17</td>
+                    <td class="subject">LIB</td>
+                    <td class="subject">MATH 11</td>
+                    <td class="subject">GEO 15</td>
+                    <td class="subject">MUSIC 9</td>
+                    <td class="subject">SCIENCE 9</td>
+                    <td class="subject">SCIENCE 9</td>
+                </tr>
+                <tr>
+                    <td class="year-group">Yr.9</td>
+                    <td class="subject">SCIENCE 9</td>
+                    <td class="subject">ENG 17</td>
+                    <td class="subject">MATH 4</td>
+                    <td class="subject">HIST 10</td>
+                    <td class="subject">P.E 13</td>
+                    <td class="subject">GEO 15</td>
+                    <td class="subject">BUS 11</td>
+                </tr>
+                <tr>
+                    <td class="year-group">Yr.10</td>
+                    <td class="subject">MATH 4</td>
+                    <td class="subject">CHEM 19</td>
+                    <td class="subject">ENG 7</td>
+                    <td class="subject">PHY 9</td>
+                    <td class="subject">PHY 9</td>
+                    <td class="subject">MATH 4</td>
+                    <td class="subject">GEO 15</td>
+                </tr>
+                <tr>
+                    <td class="year-group">Yr.11</td>
+                    <td class="subject">ENG 7</td>
+                    <td class="subject">BUS 4</td>
+                    <td class="subject">CHEM 3</td>
+                    <td class="subject">CHEM 3</td>
+                    <td class="subject">PHY 16</td>
+                    <td class="subject">SWA 13</td>
+                    <td class="subject">SWA 13</td>
+                </tr>
+                
+                <!-- Friday -->
+                <tr>
+                    <td class="day-header" rowspan="5">FRI</td>
+                    <td class="form-tutors" rowspan="5">Form Tutor's Time</td>
+                    <td class="year-group">Yr.7</td>
+                    <td class="subject">MATH 11</td>
+                    <td class="subject">ICT 2</td>
+                    <td class="break" rowspan="5">BREAK</td>
+                    <td class="subject">ENG 17</td>
+                    <td class="subject">GEO 15</td>
+                    <td class="subject">P.E 13</td>
+                    <td class="lunch" rowspan="5">LUNCH</td>
+                    <td class="subject">SCIENCE 9</td>
+                    <td class="subject">MUSIC 8</td>
+                    <td class="activity" rowspan="5">GAMES</td>
+                    <td class="form-tutors" rowspan="5">Form Tutor's Time</td>
+                </tr>
+                <tr>
+                    <td class="year-group">Yr.8</td>
+                    <td class="subject">ENG 17</td>
+                    <td class="subject">MATH 11</td>
+                    <td class="subject">SCIENCE 9</td>
+                    <td class="subject">HIST 1</td>
+                    <td class="subject">P.E 13</td>
+                    <td class="subject">GEO 15</td>
+                    <td class="subject">ART 18</td>
+                </tr>
+                <tr>
+                    <td class="year-group">Yr.9</td>
+                    <td class="subject">ENG 17</td>
+                    <td class="subject">SCIENCE 9</td>
+                    <td class="subject">MATH 4</td>
+                    <td class="subject">P.E 13</td>
+                    <td class="subject">HIST 10</td>
+                    <td class="subject">SWA13/FRE 5/CH6</td>
+                    <td class="subject">SWA13/FRE 5/CH6</td>
+                </tr>
+                <tr>
+                    <td class="year-group">Yr.10</td>
+                    <td class="subject">MATH 4</td>
+                    <td class="subject">ENG 7</td>
+                    <td class="subject">BIO 19</td>
+                    <td class="subject">BIO 19</td>
+                    <td class="subject">HIST 10</td>
+                    <td class="subject">GEO 15</td>
+                    <td class="subject">PHY 9</td>
+                </tr>
+                <tr>
+                    <td class="year-group">Yr.11</td>
+                    <td class="subject">ENG 7</td>
+                    <td class="subject">MATH 4</td>
+                    <td class="subject">PHY 16</td>
+                    <td class="subject">PHY 16</td>
+                    <td class="subject">BIO 3</td>
+                    <td class="subject">BIO 3</td>
+                    <td class="subject">SWA 13</td>
+                </tr>
+            </tbody>
+        </table>
